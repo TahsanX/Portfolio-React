@@ -1,9 +1,8 @@
 {
-  "name": "vite-project",
+  "name": "tahsan-portfolio",
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "homepage": "https://TahsanX.github.io/Portfolio-React",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -13,12 +12,12 @@
     "deploy": "gh-pages -d dist"
   },
   "dependencies": {
-    "@formspree/react": "^3.0.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
     "@eslint/js": "^9.9.0",
+    "@tailwindcss/vite": "^4.3.3",
     "@types/react": "^18.3.3",
     "@types/react-dom": "^18.3.0",
     "@vitejs/plugin-react": "^4.3.1",
@@ -28,6 +27,8 @@
     "eslint-plugin-react-refresh": "^0.4.9",
     "gh-pages": "^6.3.0",
     "globals": "^15.9.0",
-    "vite": "^5.4.1"
+    "tailwindcss": "^4.3.3",
+    "vite": "^5.4.1",
+    "vite-imagetools": "^9.0.3"
   }
 }

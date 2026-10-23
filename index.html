@@ -2,12 +2,55 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vite + React</title>
+    <title>Tahsan Zahid — Full-Stack Developer</title>
+    <meta
+      name="description"
+      content="Tahsan Zahid is a full-stack developer building React, Node and MongoDB web apps. Selected projects, research, skills and contact."
+    />
+    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Set VITE_SITE_URL (e.g. https://yourdomain.com) in .env / Vercel env vars so these become absolute. -->
+    <link rel="canonical" href="%VITE_SITE_URL%/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="%VITE_SITE_URL%/" />
+    <meta property="og:title" content="Tahsan Zahid — Full-Stack Developer" />
+    <meta property="og:description" content="Full-stack developer building React, Node and MongoDB web apps." />
+    <meta property="og:image" content="%VITE_SITE_URL%/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Tahsan Zahid — Full-Stack Developer" />
+    <meta name="twitter:description" content="Full-stack developer building React, Node and MongoDB web apps." />
+    <meta name="twitter:image" content="%VITE_SITE_URL%/og.png" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/Anton-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/SpaceGrotesk-var.woff2" as="font" type="font/woff2" crossorigin />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Tahsan Zahid",
+        "jobTitle": "Full-Stack Developer",
+        "url": "%VITE_SITE_URL%/",
+        "sameAs": ["https://github.com/TahsanX"]
+      }
+    </script>
+    <!-- Reveal animations only hide content once we know JS is running. -->
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <p style="font-family: system-ui; padding: 24px">
+        Tahsan Zahid — Full-Stack Developer. <a href="https://github.com/TahsanX">github.com/TahsanX</a>
+      </p>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
