@@ -1,4 +1,6 @@
 1. updated CV add with CDN
 2. Effect that ekta lekha muche gia arekta ashe
-3. Research work + projects update
-4. update readme
+3. Experience Section add Kora
+4. Achievements section add kora
+5. Research work + projects update
+6. update readme
