@@ -1,6 +1,5 @@
 import SectionHead from "../components/SectionHead";
-import Arrow from "../components/Arrow";
-import { research } from "../data/profile";
+import { research, currentResearch, interestedDomains } from "../data/profile";
 
 export default function Research() {
   return (
@@ -12,7 +11,7 @@ export default function Research() {
       />
       <div className="relative">
         <SectionHead
-          index="03"
+          index="04"
           kicker="Research"
           title={
             <>
@@ -34,22 +33,47 @@ export default function Research() {
             </div>
           ) : (
             research.map((r, i) => (
-              <a key={r.title} href={r.link} target="_blank" rel="noreferrer" className="row">
+              <div key={r.title} className="row">
                 <span className="mono row-idx">R.{String(i + 1).padStart(2, "0")}</span>
                 <span>
-                  <span className="display block text-[clamp(26px,3.4vw,50px)] leading-none">{r.title}</span>
-                  <span className="mono mt-3 block text-[10px] text-muted md:hidden">{r.venue}</span>
+                  <span className="display block max-w-[44ch] text-[clamp(22px,2.8vw,40px)] leading-[1.1]">{r.title}</span>
+                  <span className="mono mt-3 block text-[10px] text-muted md:hidden">
+                    {r.venue} · {r.status}
+                  </span>
                 </span>
                 <span className="row-gloss">
                   {r.venue}
-                  {r.year && <span className="mono ml-3 text-[10px]">{r.year}</span>}
+                  <span className="mono mt-2 block text-[10px] opacity-70">{r.status}</span>
                 </span>
-                <span className="arrow-circle size-12 justify-self-end">
-                  <Arrow size={16} />
-                </span>
-              </a>
+                <span />
+              </div>
             ))
           )}
+        </div>
+
+        <div className="wrap grid gap-[clamp(32px,4vw,60px)] pb-[clamp(52px,7vw,100px)] md:grid-cols-2">
+          <div data-reveal>
+            <span className="kicker">
+              <span className="kicker-idx">R.C</span>
+              Currently researching on
+            </span>
+            <p className="display mt-5 text-[clamp(24px,2.6vw,38px)] leading-[1.1]">{currentResearch}</p>
+            <p className="mono mt-3 text-[11px] text-muted">Ongoing — no publication yet</p>
+          </div>
+
+          <div data-reveal>
+            <span className="kicker">
+              <span className="kicker-idx">R.D</span>
+              Interested domains
+            </span>
+            <ul className="mt-5 flex flex-wrap gap-3">
+              {interestedDomains.map((d) => (
+                <li key={d} className="mono rounded-full border border-line px-4 py-2 text-[12px]">
+                  {d}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>

@@ -6,7 +6,7 @@ export default function Work() {
   return (
     <section id="work" className="relative">
       <SectionHead
-        index="02"
+        index="03"
         kicker="Selected work"
         title={
           <>
@@ -23,7 +23,7 @@ export default function Work() {
         data-reveal-group
       >
         {projects.map((p, i) => (
-          <a key={p.title} href={p.link} target="_blank" rel="noreferrer" className="card">
+          <div key={p.title} className="card group">
             <div className="mono flex items-center justify-between text-[10px]">
               <span>P.{String(i + 1).padStart(2, "0")}</span>
               <span className="flex items-center gap-2">
@@ -32,15 +32,12 @@ export default function Work() {
               </span>
             </div>
 
-            {p.image && (
-              <img
-                src={p.image}
-                alt=""
-                loading="lazy"
-                decoding="async"
-                className="mt-8 aspect-[16/10] w-full border border-current/15 object-cover"
-              />
-            )}
+            <div
+              className="mt-8 flex aspect-[16/10] w-full items-center justify-center border border-current/15 bg-[linear-gradient(135deg,rgb(255_92_0/0.08),rgb(0_0_0/0.04))] transition-transform duration-500 group-hover:scale-[1.02]"
+              aria-hidden="true"
+            >
+              <span className="display text-[clamp(20px,2vw,30px)] opacity-30">{p.title}</span>
+            </div>
 
             <div className="mt-auto pt-16">
               <h3 className="max-w-[18ch] text-[clamp(24px,2.3vw,36px)] font-semibold leading-[1.1] tracking-[-0.015em]">
@@ -49,15 +46,17 @@ export default function Work() {
               <p className="card-desc mt-3 max-w-[32ch] text-[15px]">{p.desc}</p>
             </div>
 
-            <div className="mt-8 flex items-center justify-between border-t border-current/20 pt-5">
-              <span className="mono underline underline-offset-4">
-                {p.kind === "Live" ? "View live" : "View source"}
-              </span>
-              <span className="arrow-circle size-12">
-                <Arrow size={16} />
-              </span>
+            <div className="mt-8 flex items-center gap-5 border-t border-current/20 pt-5">
+              <a href={p.github} target="_blank" rel="noreferrer" className="mono flex items-center gap-2 underline underline-offset-4">
+                GitHub <Arrow size={14} />
+              </a>
+              {p.kind === "Live" && (
+                <a href={p.link} target="_blank" rel="noreferrer" className="mono flex items-center gap-2 underline underline-offset-4">
+                  Live demo <Arrow size={14} />
+                </a>
+              )}
             </div>
-          </a>
+          </div>
         ))}
       </div>
     </section>

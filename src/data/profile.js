@@ -4,8 +4,8 @@
 export const profile = {
   first: "Tahsan",
   last: "Zahid",
-  role: "Full-Stack Developer",
-  status: "Open to opportunities",
+  role: "Software Engineer",
+  roles: ["Software Engineer", "AI Engineer", "Research Enthusiast"],
   intro:
     "I build full-stack web apps with React, Node and MongoDB — from auth and data models to the interface people actually touch.",
   github: "https://github.com/TahsanX",
@@ -15,7 +15,7 @@ export const profile = {
 };
 
 export const about = {
-  lead: "With a passion for developing modern React web apps for commercial businesses.",
+  lead: "",
   body: "I like owning a feature end to end: designing the schema, writing the API, securing it with JWT, and shipping a responsive front end on top. Most of my work lives on GitHub, and several projects are deployed and live below.",
   // Shown as rows under the portrait. Add education here, e.g.
   // { label: "Education", value: "B.Sc. in CSE — Your University", meta: "2021 — 2025" },
@@ -25,46 +25,93 @@ export const about = {
   ],
 };
 
-export const projects = [
+export const experience = [
   {
-    title: "Blog App",
-    desc: "Microblogging app",
-    link: "https://blog-app-kkof.vercel.app/",
-    kind: "Live",
+    company: "Pathao",
+    position: "Industrial Attachment",
+    duration: "February 2026 — March 2026",
   },
   {
-    title: "Ask Anything",
-    desc: "Education platform and Q&A app",
-    link: "https://github.com/TahsanX/AskAnything",
-    kind: "Source",
-  },
-  {
-    title: "Lab Equipment Management",
-    desc: "Lab equipment cost and time tracking",
-    link: "https://equipment-management-2k5z.onrender.com/",
-    kind: "Live",
-  },
-  {
-    title: "PassOp",
-    desc: "Password management app",
-    link: "https://pass-op-dusky.vercel.app/",
-    kind: "Live",
+    company: "Cyenetic-Solution",
+    position: "Backend Developer (Part-Time)",
+    duration: "September 2026 — November 2026",
   },
 ];
 
-// Add your papers / research write-ups here. While this is empty the section
-// shows a single "in progress" row instead.
-// { title: "Paper title", venue: "Conference / journal · status", year: "2025", link: "https://..." },
-export const research = [];
+export const projects = [
+  {
+    title: "Territory Runner",
+    desc: "Territory-capture arcade game",
+    github: "https://github.com/TahsanX/Territory-Runner",
+    link: "https://territory-runner.tahsan.tech/",
+    kind: "Live",
+  },
+  {
+    title: "AeroShare",
+    desc: "Peer-to-peer file sharing app",
+    github: "https://github.com/TahsanX/AeroShare",
+    link: "https://aeroshare.tahsan.tech/",
+    kind: "Live",
+  },
+  {
+    title: "ResearchPilot",
+    desc: "Research workflow assistant",
+    github: "https://github.com/TahsanX/ResearchPilot",
+    link: "https://github.com/TahsanX/ResearchPilot",
+    kind: "Source",
+  },
+  {
+    title: "ScrollWise",
+    desc: "Scroll-based browsing utility",
+    github: "https://github.com/TahsanX/ScrollWise",
+    link: "https://github.com/TahsanX/ScrollWise",
+    kind: "Source",
+  },
+];
+
+export const upcomingProjects = [
+  {
+    title: "NightOwl",
+    github: "https://github.com/TahsanX/NightOwl",
+    status: "Upcoming / In Development",
+  },
+  {
+    title: "QLoRA Fine-tuning Using Distillation Approach",
+    github: "https://github.com/TahsanX/Distilation-And-Finetuning",
+    status: "Upcoming / In Development",
+  },
+];
+
+// Accepted research papers — not yet published, so no external link is shown.
+export const research = [
+  {
+    title:
+      "Modality-Conditioned Ensembles and Zero-Shot Cross-Encoder Reranking for Relation Classification Between Astronomy-Paper Objects",
+    venue: "Accepted — AACL-IJCNLP 2026",
+    status: "To be published in ACL Anthology",
+  },
+  {
+    title: "Uncertainty-Aware and Explainable Thyroid Nodule Segmentation with a Boundary-Field EfficientNet",
+    venue: "Accepted — ICCIT 2026",
+    status: "To be published in IEEE Xplore",
+  },
+];
+
+export const currentResearch = "System One Model";
+
+export const interestedDomains = ["Computer Vision", "Natural Language Processing (NLP)", "Robotics", "Autonomous Vehicles"];
 
 export const skills = [
-  { group: "Frontend", items: ["HTML", "CSS", "JavaScript", "React", "Redux", "Tailwind CSS", "Bootstrap"] },
-  { group: "Backend", items: ["Node", "ExpressJS", "EJS", "JWT", "JOI"] },
-  { group: "Data & Tooling", items: ["MongoDB", "Cloudinary", "Git"] },
+  { group: "Development & Frameworks", items: ["React", "Next.js", "Node.js", "Express.js", "FastAPI", "Prisma ORM"] },
+  { group: "Programming & Communication", items: ["WebRTC", "WebSocket", "Git"] },
+  { group: "AI, LLM & Agentic Systems", items: ["LangChain", "LangGraph", "MCP", "RAG", "LLM", "VLM"] },
+  { group: "ML & Computer Vision", items: ["PyTorch", "TensorFlow", "OpenCV", "YOLO"] },
+  { group: "Backend & Database", items: ["PostgreSQL", "SFU"] },
 ];
 
 export const nav = [
   { id: "about", label: "About" },
+  { id: "experience", label: "Experience" },
   { id: "work", label: "Work" },
   { id: "research", label: "Research" },
   { id: "skills", label: "Skills" },

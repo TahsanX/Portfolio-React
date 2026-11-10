@@ -5,7 +5,9 @@ import MobileMenu from "./components/MobileMenu";
 import { Cursor, Grain, ScrollProgress } from "./components/Overlays";
 import Hero from "./sections/Hero";
 import About from "./sections/About";
+import Experience from "./sections/Experience";
 import Work from "./sections/Work";
+import Upcoming from "./sections/Upcoming";
 import Research from "./sections/Research";
 import Skills from "./sections/Skills";
 import Contact from "./sections/Contact";
@@ -46,7 +48,9 @@ function App() {
       <main id="main">
         <Hero ready={ready} />
         <About />
+        <Experience />
         <Work />
+        <Upcoming />
         <Research />
         <Skills />
         <Contact />

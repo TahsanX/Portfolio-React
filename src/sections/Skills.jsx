@@ -1,7 +1,13 @@
 import SectionHead from "../components/SectionHead";
 import { skills } from "../data/profile";
 
-const PREFIX = { Frontend: "FE", Backend: "BE", "Data & Tooling": "DT" };
+const PREFIX = {
+  "Development & Frameworks": "DF",
+  "Programming & Communication": "PC",
+  "AI, LLM & Agentic Systems": "AI",
+  "ML & Computer Vision": "CV",
+  "Backend & Database": "BD",
+};
 
 const cells = skills.flatMap((g) =>
   g.items.map((name, i) => ({
@@ -21,7 +27,7 @@ export default function Skills() {
       />
       <div className="relative">
         <SectionHead
-          index="04"
+          index="05"
           kicker="Skills"
           title={
             <>
