@@ -12,7 +12,7 @@ export default function About() {
         kicker="About"
         title={
           <>
-            Who I <span className="outline-type">am</span>
+            Who am <span className="outline-type">I?</span>
           </>
         }
         desc={about.lead}
@@ -45,13 +45,22 @@ export default function About() {
                 <span className="mono text-muted">{f.meta}</span>
               </div>
             ))}
-            <a href={profile.github} target="_blank" rel="noreferrer" className="channel">
-              <span className="mono text-muted">Code</span>
-              <span className="text-[15.5px] font-semibold">github.com/TahsanX</span>
-              <span className="channel-arrow">
-                <Arrow size={16} />
-              </span>
-            </a>
+            {[
+              { label: "GitHub", value: "github.com/TahsanX", href: profile.github },
+              profile.leetcode && { label: "LeetCode", value: "Shershaah", href: profile.leetcode },
+              profile.kaggle && { label: "Kaggle", value: "tahsanzahid", href: profile.kaggle },
+              profile.linkedin && { label: "LinkedIn", value: "Connect", href: profile.linkedin },
+            ]
+              .filter(Boolean)
+              .map((c) => (
+                <a key={c.label} href={c.href} target="_blank" rel="noreferrer" className="channel">
+                  <span className="mono text-muted">{c.label}</span>
+                  <span className="text-[15.5px] font-semibold">{c.value}</span>
+                  <span className="channel-arrow">
+                    <Arrow size={16} />
+                  </span>
+                </a>
+              ))}
             <a href={profile.resume} download className="channel">
               <span className="mono text-muted">Resume</span>
               <span className="text-[15.5px] font-semibold">Download PDF</span>

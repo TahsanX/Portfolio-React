@@ -7,6 +7,7 @@ const PREFIX = {
   "AI, LLM & Agentic Systems": "AI",
   "ML & Computer Vision": "CV",
   "Backend & Database": "BD",
+  "DevOps & Infrastructure": "DO",
 };
 
 const cells = skills.flatMap((g) =>

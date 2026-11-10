@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { nav, profile } from "../data/profile";
+import { scrollToId } from "../lib/scroll";
 
 export default function MobileMenu({ open, onClose }) {
   useEffect(() => {
@@ -15,7 +16,16 @@ export default function MobileMenu({ open, onClose }) {
       <div className="dot-field absolute inset-0" style={{ "--dot-size": "26px" }} />
       <nav aria-label="Mobile" className="wrap relative w-full">
         {nav.map((item, i) => (
-          <a key={item.id} href={`#${item.id}`} className="m-link" onClick={onClose} tabIndex={open ? 0 : -1}>
+          <a
+            key={item.id}
+            href={`#${item.id}`}
+            className="m-link"
+            onClick={(e) => {
+              scrollToId(item.id)(e);
+              onClose();
+            }}
+            tabIndex={open ? 0 : -1}
+          >
             <span className="mono text-accent">{String(i + 1).padStart(2, "0")}</span>
             {item.label}
           </a>

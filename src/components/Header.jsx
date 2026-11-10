@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { nav, profile } from "../data/profile";
+import { scrollToId } from "../lib/scroll";
 
 export default function Header({ active, menuOpen, onToggleMenu }) {
   const [scrolled, setScrolled] = useState(false);
@@ -16,7 +17,7 @@ export default function Header({ active, menuOpen, onToggleMenu }) {
       className={`header ${scrolled && !menuOpen ? "scrolled" : ""} ${menuOpen ? "text-[#f2f2f2]" : ""}`}
     >
       <div className="wrap relative flex h-full items-center justify-between">
-        <a href="#hero" className="flex items-center gap-3">
+        <a href="#hero" onClick={scrollToId("hero")} className="flex items-center gap-3">
           <span
             aria-hidden="true"
             className={`display grid size-[30px] place-items-center text-[18px] leading-none ${
@@ -41,6 +42,7 @@ export default function Header({ active, menuOpen, onToggleMenu }) {
             <a
               key={item.id}
               href={`#${item.id}`}
+              onClick={scrollToId(item.id)}
               className={`nav-link ${active === item.id ? "active" : ""}`}
               aria-current={active === item.id ? "true" : undefined}
             >

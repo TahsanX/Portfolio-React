@@ -3,6 +3,7 @@ import Marquee from "../components/Marquee";
 import Arrow from "../components/Arrow";
 import RoleTypewriter from "../components/RoleTypewriter";
 import { profile, skills } from "../data/profile";
+import { scrollToId } from "../lib/scroll";
 
 const stack = skills.flatMap((g) => g.items);
 
@@ -23,11 +24,12 @@ export default function Hero({ ready }) {
           <span className="block" data-hero style={{ "--d": ".15s" }}>
             {profile.first} {profile.last}
           </span>
-          <span className="flex flex-wrap items-baseline gap-x-4 pt-2" data-hero style={{ "--d": ".3s" }}>
-            <span className="block">I am a</span>
-            <span className="outline-type block min-h-[1.05em]">
-              <RoleTypewriter roles={profile.roles} />
-            </span>
+          <span
+            className="outline-type block min-h-[2.1em] pt-2"
+            data-hero
+            style={{ "--d": ".3s" }}
+          >
+            <RoleTypewriter roles={profile.roles} />
           </span>
         </h1>
 
@@ -35,10 +37,10 @@ export default function Hero({ ready }) {
           <div data-hero style={{ "--d": ".5s" }}>
             <p className="max-w-[46ch] text-[clamp(16px,1.3vw,19px)] text-[#3d3d3d]">{profile.intro}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#work" className="btn btn--solid">
+              <a href="#work" onClick={scrollToId("work")} className="btn btn--solid">
                 View work <Arrow size={14} />
               </a>
-              <a href="#contact" className="btn btn--ghost">
+              <a href="#contact" onClick={scrollToId("contact")} className="btn btn--ghost">
                 Get in touch
               </a>
             </div>

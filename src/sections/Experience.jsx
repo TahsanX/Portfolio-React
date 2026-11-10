@@ -27,9 +27,9 @@ export default function Experience() {
                 {e.position} · {e.duration}
               </span>
             </span>
-            <span className="row-gloss">
-              {e.position}
-              <span className="mono ml-3 text-[10px]">{e.duration}</span>
+            <span className="row-gloss flex flex-col items-end gap-1.5">
+              <span>{e.position}</span>
+              <span className="mono text-[10px]">{e.duration}</span>
             </span>
             <span />
           </div>

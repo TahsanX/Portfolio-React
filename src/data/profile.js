@@ -7,16 +7,18 @@ export const profile = {
   role: "Software Engineer",
   roles: ["Software Engineer", "AI Engineer", "Research Enthusiast"],
   intro:
-    "I build full-stack web apps with React, Node and MongoDB — from auth and data models to the interface people actually touch.",
+    "I automate the boring parts, ship React Native + Kotlin apps people actually open twice, build with Next.js until it feels instant, and harness-engineer the pipeline so it doesn't break at 3 AM. \"Move fast — just build it so it doesn't page you later.\"",
   github: "https://github.com/TahsanX",
-  linkedin: "", // e.g. "https://www.linkedin.com/in/your-handle"
+  leetcode: "https://leetcode.com/u/Shershaah/",
+  kaggle: "https://www.kaggle.com/tahsanzahid",
+  linkedin: "https://www.linkedin.com/in/tahsan-zahid/",
   email: "", // e.g. "you@example.com" — shown as a contact channel
   resume: "/resume.pdf",
 };
 
 export const about = {
   lead: "",
-  body: "I like owning a feature end to end: designing the schema, writing the API, securing it with JWT, and shipping a responsive front end on top. Most of my work lives on GitHub, and several projects are deployed and live below.",
+  body: "CSE isn't just my degree, it's the one subject that never ran out of things to make me curious. I like building things nobody asked for, breaking them on purpose, and rebuilding them better — that's the whole appeal of solving a problem for me. Off-screen I'm just as likely to be arguing about a football match as I am grinding through a game I swore I'd quit an hour ago. Builder by habit, debugger by temperament, stubborn optimist about both.",
   // Shown as rows under the portrait. Add education here, e.g.
   // { label: "Education", value: "B.Sc. in CSE — Your University", meta: "2021 — 2025" },
   facts: [
@@ -102,11 +104,15 @@ export const currentResearch = "System One Model";
 export const interestedDomains = ["Computer Vision", "Natural Language Processing (NLP)", "Robotics", "Autonomous Vehicles"];
 
 export const skills = [
-  { group: "Development & Frameworks", items: ["React", "Next.js", "Node.js", "Express.js", "FastAPI", "Prisma ORM"] },
+  {
+    group: "Development & Frameworks",
+    items: ["React", "React Native", "Next.js", "Node.js", "Express.js", "FastAPI", "Prisma ORM"],
+  },
   { group: "Programming & Communication", items: ["WebRTC", "WebSocket", "Git"] },
   { group: "AI, LLM & Agentic Systems", items: ["LangChain", "LangGraph", "MCP", "RAG", "LLM", "VLM"] },
   { group: "ML & Computer Vision", items: ["PyTorch", "TensorFlow", "OpenCV", "YOLO"] },
-  { group: "Backend & Database", items: ["PostgreSQL", "SFU"] },
+  { group: "Backend & Database", items: ["PostgreSQL", "SFU", "Payment Gateway"] },
+  { group: "DevOps & Infrastructure", items: ["Docker", "Kubernetes"] },
 ];
 
 export const nav = [
