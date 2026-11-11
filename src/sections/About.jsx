@@ -18,7 +18,7 @@ export default function About() {
         desc={about.lead}
       />
 
-      <div className="wrap grid gap-[clamp(40px,5vw,90px)] pb-[clamp(52px,7vw,100px)] md:grid-cols-[minmax(0,420px)_1fr]">
+      <div className="wrap grid items-start gap-[clamp(40px,5vw,90px)] pb-[clamp(52px,7vw,100px)] md:grid-cols-[minmax(0,420px)_1fr]">
         <figure className="border border-line" data-reveal>
           <Picture
             src={portrait}
