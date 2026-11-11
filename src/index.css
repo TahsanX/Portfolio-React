@@ -523,6 +523,7 @@
     text-transform: uppercase;
     font-size: clamp(48px, 13.4vw, 240px);
     line-height: 0.82;
+    padding-top: 0.14em;
     letter-spacing: 0.015em;
     white-space: nowrap;
     text-align: center;

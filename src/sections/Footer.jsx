@@ -32,7 +32,6 @@ export default function Footer() {
                 {profile.first} {profile.last}
               </span>
             </div>
-            <p className="mt-5 max-w-[38ch] text-[15px] text-muted">{profile.intro}</p>
             <p className="mono mt-6 flex items-center gap-3 text-[10px]">
               <span className="size-2 rounded-full bg-ink" />
               {profile.status}
