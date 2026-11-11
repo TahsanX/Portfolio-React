@@ -1,8 +1,8 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Loader from "./components/Loader";
 import Header from "./components/Header";
 import MobileMenu from "./components/MobileMenu";
-import { Cursor, Grain, ScrollProgress } from "./components/Overlays";
+import { Grain, ScrollProgress } from "./components/Overlays";
 import Hero from "./sections/Hero";
 import About from "./sections/About";
 import Experience from "./sections/Experience";
@@ -15,6 +15,7 @@ import Footer from "./sections/Footer";
 import useReveal from "./hooks/useReveal";
 import useScrollSpy from "./hooks/useScrollSpy";
 import { nav } from "./data/profile";
+import { idFromPath, scrollToId } from "./lib/scroll";
 
 const SECTION_IDS = nav.map((n) => n.id);
 
@@ -31,6 +32,17 @@ function App() {
   const closeMenu = useCallback(() => setMenuOpen(false), []);
   const toggleMenu = useCallback(() => setMenuOpen((o) => !o), []);
 
+  // Direct hits on a path like /about (refresh, shared link) land on the right
+  // section instantly; back/forward also re-syncs the scroll position.
+  useEffect(() => {
+    const id = idFromPath(window.location.pathname);
+    if (id !== "hero") scrollToId(id, { smooth: false });
+
+    const onPopState = () => scrollToId(idFromPath(window.location.pathname));
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
   return (
     <>
       <a
@@ -42,7 +54,6 @@ function App() {
       <Loader onDone={onLoaded} />
       <Grain />
       <ScrollProgress />
-      <Cursor />
       <Header active={active} menuOpen={menuOpen} onToggleMenu={toggleMenu} />
       <MobileMenu open={menuOpen} onClose={closeMenu} />
       <main id="main">

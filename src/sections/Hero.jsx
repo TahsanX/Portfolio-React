@@ -3,7 +3,7 @@ import Marquee from "../components/Marquee";
 import Arrow from "../components/Arrow";
 import RoleTypewriter from "../components/RoleTypewriter";
 import { profile, skills } from "../data/profile";
-import { scrollToId } from "../lib/scroll";
+import { navigateToId } from "../lib/scroll";
 
 const stack = skills.flatMap((g) => g.items);
 
@@ -37,10 +37,10 @@ export default function Hero({ ready }) {
           <div data-hero style={{ "--d": ".5s" }}>
             <p className="max-w-[46ch] text-[clamp(16px,1.3vw,19px)] text-[#3d3d3d]">{profile.intro}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#work" onClick={scrollToId("work")} className="btn btn--solid">
+              <a href="/work" onClick={navigateToId("work")} className="btn btn--solid">
                 View work <Arrow size={14} />
               </a>
-              <a href="#contact" onClick={scrollToId("contact")} className="btn btn--ghost">
+              <a href="/contact" onClick={navigateToId("contact")} className="btn btn--ghost">
                 Get in touch
               </a>
             </div>

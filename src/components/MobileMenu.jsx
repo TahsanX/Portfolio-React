@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { nav, profile } from "../data/profile";
-import { scrollToId } from "../lib/scroll";
+import { navigateToId, pathForId } from "../lib/scroll";
 
 export default function MobileMenu({ open, onClose }) {
   useEffect(() => {
@@ -18,10 +18,10 @@ export default function MobileMenu({ open, onClose }) {
         {nav.map((item, i) => (
           <a
             key={item.id}
-            href={`#${item.id}`}
+            href={pathForId(item.id)}
             className="m-link"
             onClick={(e) => {
-              scrollToId(item.id)(e);
+              navigateToId(item.id)(e);
               onClose();
             }}
             tabIndex={open ? 0 : -1}

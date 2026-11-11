@@ -18,13 +18,10 @@ export const profile = {
 
 export const about = {
   lead: "",
-  body: "CSE isn't just my degree, it's the one subject that never ran out of things to make me curious. I like building things nobody asked for, breaking them on purpose, and rebuilding them better — that's the whole appeal of solving a problem for me. Off-screen I'm just as likely to be arguing about a football match as I am grinding through a game I swore I'd quit an hour ago. Builder by habit, debugger by temperament, stubborn optimist about both.",
+  body: "I picked CSE because it's basically a license to break things on purpose and call it \"debugging.\" My code works 100% of the time, 60% of the time. Give me a free weekend and I'll either ship something nobody asked for, lose an argument about a football match I wasn't even watching live, or get body-blocked by a boss fight I swore I'd beat \"real quick.\" 10/10 lifestyle, 0/10 sleep schedule.",
   // Shown as rows under the portrait. Add education here, e.g.
   // { label: "Education", value: "B.Sc. in CSE — Your University", meta: "2021 — 2025" },
-  facts: [
-    { label: "Role", value: "Full-Stack Developer", meta: "MERN" },
-    { label: "Focus", value: "React front ends, Node / Express APIs", meta: "Web" },
-  ],
+  facts: [{ label: "Role", value: "AI Engineer · SQA · Software Engineer", meta: "" }],
 };
 
 export const experience = [

@@ -32,29 +32,24 @@ export default function Work() {
               </span>
             </div>
 
-            <div
-              className="relative mt-8 aspect-[16/10] w-full overflow-hidden border border-current/15 bg-[linear-gradient(135deg,rgb(255_92_0/0.08),rgb(0_0_0/0.04))] transition-transform duration-500 group-hover:scale-[1.02]"
-              aria-hidden="true"
+            <a
+              href={p.kind === "Live" ? p.link : p.github}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-8 flex aspect-[16/10] w-full items-center justify-center border border-current/15 bg-[linear-gradient(135deg,rgb(255_92_0/0.08),rgb(0_0_0/0.04))] transition-transform duration-500 group-hover:scale-[1.02]"
             >
-              {p.kind === "Live" ? (
-                <iframe
-                  src={p.link}
-                  title={`${p.title} live preview`}
-                  loading="lazy"
-                  tabIndex={-1}
-                  className="pointer-events-none absolute left-0 top-0 h-[500%] w-[500%] origin-top-left scale-[0.2] border-0"
-                />
-              ) : (
-                <span className="display absolute inset-0 flex items-center justify-center text-[clamp(20px,2vw,30px)] opacity-30">
-                  {p.title}
-                </span>
-              )}
-            </div>
+              <span className="display text-[clamp(20px,2vw,30px)] opacity-30">{p.title}</span>
+            </a>
 
             <div className="mt-auto pt-16">
-              <h3 className="max-w-[18ch] text-[clamp(24px,2.3vw,36px)] font-semibold leading-[1.1] tracking-[-0.015em]">
-                {p.title}
-              </h3>
+              <a
+                href={p.kind === "Live" ? p.link : p.github}
+                target="_blank"
+                rel="noreferrer"
+                className="block max-w-[18ch] text-[clamp(24px,2.3vw,36px)] font-semibold leading-[1.1] tracking-[-0.015em] hover:underline"
+              >
+                <h3>{p.title}</h3>
+              </a>
               <p className="card-desc mt-3 max-w-[32ch] text-[15px]">{p.desc}</p>
             </div>
 

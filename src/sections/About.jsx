@@ -49,7 +49,7 @@ export default function About() {
               { label: "GitHub", value: "github.com/TahsanX", href: profile.github },
               profile.leetcode && { label: "LeetCode", value: "Shershaah", href: profile.leetcode },
               profile.kaggle && { label: "Kaggle", value: "tahsanzahid", href: profile.kaggle },
-              profile.linkedin && { label: "LinkedIn", value: "Connect", href: profile.linkedin },
+              profile.linkedin && { label: "LinkedIn", value: "Tahsan Zahid", href: profile.linkedin },
             ]
               .filter(Boolean)
               .map((c) => (

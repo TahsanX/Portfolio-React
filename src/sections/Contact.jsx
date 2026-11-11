@@ -8,7 +8,7 @@ const channels = [
   { label: "GitHub", value: "github.com/TahsanX", href: profile.github, external: true },
   profile.leetcode && { label: "LeetCode", value: "Shershaah", href: profile.leetcode, external: true },
   profile.kaggle && { label: "Kaggle", value: "tahsanzahid", href: profile.kaggle, external: true },
-  profile.linkedin && { label: "LinkedIn", value: "Connect", href: profile.linkedin, external: true },
+  profile.linkedin && { label: "LinkedIn", value: "Tahsan Zahid", href: profile.linkedin, external: true },
   profile.email && { label: "Email", value: profile.email, href: `mailto:${profile.email}` },
   { label: "Resume", value: "Download PDF", href: profile.resume, download: true },
 ].filter(Boolean);
