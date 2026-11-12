@@ -1,8 +1,9 @@
 import Arrow from "../components/Arrow";
 import { nav, profile } from "../data/profile";
+import { navigateToId, pathForId } from "../lib/scroll";
 
 const columns = [
-  { title: "Sections", links: nav.map((n) => ({ label: n.label, href: `#${n.id}` })) },
+  { title: "Sections", links: nav.map((n) => ({ label: n.label, href: pathForId(n.id), id: n.id })) },
   {
     title: "Elsewhere",
     links: [
@@ -47,6 +48,7 @@ export default function Footer() {
                     <li key={l.label}>
                       <a
                         href={l.href}
+                        onClick={l.id ? navigateToId(l.id) : undefined}
                         className="inline-block text-[15px] transition-transform duration-300 ease-brand hover:translate-x-[5px] hover:text-accent"
                         {...(l.external ? { target: "_blank", rel: "noreferrer" } : {})}
                         {...(l.download ? { download: true } : {})}
@@ -71,7 +73,7 @@ export default function Footer() {
             © {year} {profile.first} {profile.last}
           </span>
           <span className="hidden sm:inline">Built with React · Tailwind</span>
-          <a href="#hero" className="flex items-center gap-2 hover:text-ink">
+          <a href="/" onClick={navigateToId("hero")} className="flex items-center gap-2 hover:text-ink">
             Back to top <Arrow size={12} direction="up" />
           </a>
         </div>
