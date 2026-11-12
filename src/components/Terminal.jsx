@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 
 const SCRIPT = [
-  { cmd: "whoami", out: "tahsan-zahid — full-stack developer" },
-  { cmd: "cat stack.txt", out: "react · node · express · mongodb · tailwind" },
-  { cmd: "ls ./projects", out: "blog-app  ask-anything  lab-equipment  passop" },
+  { cmd: "whoami", out: "tahsan-zahid — software engineer / ai engineer" },
+  { cmd: "cat stack.txt", out: "react · next.js · node · fastapi · langchain · pytorch" },
+  { cmd: "ls ./projects", out: "territory-runner  aeroshare  research-pilot  scrollwise" },
   { cmd: "git status", out: "on branch main — open to new work" },
 ];
 
