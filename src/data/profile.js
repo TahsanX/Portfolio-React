@@ -13,7 +13,7 @@ export const profile = {
   kaggle: "https://www.kaggle.com/tahsanzahid",
   linkedin: "https://www.linkedin.com/in/tahsan-zahid/",
   email: "", // e.g. "you@example.com" — shown as a contact channel
-  resume: "/resume.pdf",
+  resume: "/resume_Tahsan_Zahid.pdf",
 };
 
 export const about = {
