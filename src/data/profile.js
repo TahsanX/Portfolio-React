@@ -34,7 +34,28 @@ export const experience = [
     company: "Cyenetic-Solution",
     position: "Backend Developer (Part-Time)",
     duration: "September 2026 — November 2026",
+    points: [
+      "Contributed to a Fastify/TypeScript backend powering the company admin and frontend panels — 95 API endpoints across 15 modules.",
+      "Worked with PostgreSQL, Drizzle ORM, Redis and Zod for API integration, data validation and module-level testing.",
+    ],
   },
+];
+
+export const education = [
+  {
+    place: "Rajshahi University of Engineering & Technology",
+    detail: "B.Sc. in Computer Science & Engineering",
+    duration: "2023 — 2027 (Expected)",
+  },
+  { place: "Rajuk Uttara Model College", detail: "Higher Secondary", duration: "2019 — 2021" },
+  { place: "Rajuk Uttara Model College", detail: "Secondary", duration: "2014 — 2019" },
+];
+
+export const achievements = [
+  { title: "BUET CSE FEST 2024 Hackathon", detail: "Top 20 of 420 teams" },
+  { title: "WASP 2026 Datathon", detail: "6th place" },
+  { title: "BUP Hackathon 2026", detail: "Top 25 teams" },
+  { title: "SUST Hackathon 2026", detail: "Top 50 teams" },
 ];
 
 // `key` picks the preview image in Work.jsx. `fit: "contain"` is for phone
