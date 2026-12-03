@@ -62,14 +62,16 @@ export const projects = [
     kind: "Live",
   },
   {
-    key: "researchpilot",
-    title: "ResearchPilot",
-    desc: "An AI research workflow that suggests five topics daily over Telegram, then pulls matching arXiv papers for the one you pick, runs a critical review through Gemini, emails the report and stores it in Supabase.",
-    stat: "Two scheduled scenarios · 9 PM discovery, 9 AM analysis",
-    tags: ["Make.com", "Gemini", "Supabase", "Telegram", "arXiv", "Gmail"],
-    github: "https://github.com/TahsanX/ResearchPilot",
-    scenario: "https://eu1.make.com/public/shared-scenario/HnN4tlmWq4o/research-pilot-front",
-    kind: "Automation",
+    key: "scrollwise",
+    title: "ScrollWise",
+    desc: "Counts the short-form videos you scroll past — Reels, Shorts, TikTok, Spotlight — and puts the number where you can't avoid it: floating over the feed, and on your home screen. Everything stays on the device.",
+    stat: "Ships without Android's INTERNET permission",
+    tags: ["Kotlin", "Android", "Expo Module", "Room", "TypeScript"],
+    github: "https://github.com/TahsanX/ScrollWise",
+    apk: "https://expo.dev/artifacts/eas/zuKCUPPoRj3k4Bo9KWP_2oqPcDtG2xF2bNz39mG96lg.apk",
+    kind: "Android",
+    fit: "contain",
+    wide: true,
   },
   {
     key: "codeassess",
@@ -85,15 +87,14 @@ export const projects = [
     kind: "Live",
   },
   {
-    key: "scrollwise",
-    title: "ScrollWise",
-    desc: "Counts the short-form videos you scroll past — Reels, Shorts, TikTok, Spotlight — and puts the number where you can't avoid it: floating over the feed, and on your home screen. Everything stays on the device.",
-    stat: "Ships without Android's INTERNET permission",
-    tags: ["Kotlin", "Android", "Expo Module", "Room", "TypeScript"],
-    github: "https://github.com/TahsanX/ScrollWise",
-    apk: "https://expo.dev/artifacts/eas/zuKCUPPoRj3k4Bo9KWP_2oqPcDtG2xF2bNz39mG96lg.apk",
-    kind: "Android",
-    fit: "contain",
+    key: "researchpilot",
+    title: "ResearchPilot",
+    desc: "An AI research workflow that suggests five topics daily over Telegram, then pulls matching arXiv papers for the one you pick, runs a critical review through Gemini, emails the report and stores it in Supabase.",
+    stat: "Two scheduled scenarios · 9 PM discovery, 9 AM analysis",
+    tags: ["Make.com", "Gemini", "Supabase", "Telegram", "arXiv", "Gmail"],
+    github: "https://github.com/TahsanX/ResearchPilot",
+    scenario: "https://eu1.make.com/public/shared-scenario/HnN4tlmWq4o/research-pilot-front",
+    kind: "Automation",
   },
 ];
 
@@ -110,13 +111,15 @@ export const upcomingProjects = [
   },
 ];
 
-// Accepted research papers — not yet published, so no external link is shown.
+// A paper gets a `url` once it is actually published; until then only the
+// acceptance and the venue are shown.
 export const research = [
   {
     title:
       "Modality-Conditioned Ensembles and Zero-Shot Cross-Encoder Reranking for Relation Classification Between Astronomy-Paper Objects",
-    venue: "Accepted — AACL-IJCNLP 2026",
-    status: "To be published in ACL Anthology",
+    venue: "Published — WASP @ AACL-IJCNLP 2026",
+    status: "ACL Anthology · pages 112–121",
+    url: "https://aclanthology.org/2026.wasp-1.13/",
   },
   {
     title: "Uncertainty-Aware and Explainable Thyroid Nodule Segmentation with a Boundary-Field EfficientNet",

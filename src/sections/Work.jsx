@@ -43,7 +43,10 @@ export default function Work() {
           const contain = p.fit === "contain";
 
           return (
-            <article key={p.title} className="card group">
+            <article
+              key={p.title}
+              className={`card group ${p.wide ? "md:col-span-2" : ""}`}
+            >
               <div className="mono flex items-center justify-between text-[10px]">
                 <span>P.{String(i + 1).padStart(2, "0")}</span>
                 <span className="flex items-center gap-2">
@@ -52,87 +55,121 @@ export default function Work() {
                 </span>
               </div>
 
-              <a
-                href={primary}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`Open ${p.title}`}
-                className="relative mt-7 block aspect-[16/10] w-full overflow-hidden border border-current/15 bg-[linear-gradient(135deg,rgb(255_92_0/0.07),rgb(0_0_0/0.05))]"
+              {/* A wide card lays the preview beside the text; a normal one stacks it on top. */}
+              <div
+                className={
+                  p.wide
+                    ? "mt-7 flex flex-col gap-10 md:flex-row md:items-center"
+                    : "contents"
+                }
               >
-                <Picture
-                  src={PREVIEWS[p.key]}
-                  alt={`${p.title} screenshot`}
-                  sizes={SIZES}
-                  wrapperClass="absolute inset-0 block"
-                  className={`h-full w-full transition-transform duration-700 ease-brand group-hover:scale-[1.04] ${
-                    contain ? "object-contain p-4" : "object-cover object-top"
-                  }`}
-                />
-              </a>
-
-              <div className="mt-7">
                 <a
                   href={primary}
                   target="_blank"
                   rel="noreferrer"
-                  className="block text-[clamp(24px,2.3vw,34px)] font-semibold leading-[1.1] tracking-[-0.015em] hover:underline"
+                  aria-label={`Open ${p.title}`}
+                  className={`relative block overflow-hidden border border-current/15 bg-[linear-gradient(135deg,rgb(255_92_0/0.07),rgb(0_0_0/0.05))] ${
+                    p.wide
+                      ? "aspect-[4/3] w-full shrink-0 md:aspect-[3/4] md:w-[300px]"
+                      : "mt-7 aspect-[16/10] w-full"
+                  }`}
                 >
-                  <h3>{p.title}</h3>
+                  <Picture
+                    src={PREVIEWS[p.key]}
+                    alt={`${p.title} screenshot`}
+                    sizes={
+                      p.wide
+                        ? "(min-width: 900px) 300px, calc(100vw - 100px)"
+                        : SIZES
+                    }
+                    wrapperClass="absolute inset-0 block"
+                    className={`h-full w-full transition-transform duration-700 ease-brand group-hover:scale-[1.04] ${
+                      contain ? "object-contain p-4" : "object-cover object-top"
+                    }`}
+                  />
                 </a>
-                <p className="card-desc mt-3 max-w-[42ch] text-[14.5px] leading-[1.6]">{p.desc}</p>
-                {p.stat && <p className="mono mt-4 text-[10px] text-accent">{p.stat}</p>}
 
-                <ul className="mt-5 flex flex-wrap gap-2">
-                  {p.tags.map((t) => (
-                    <li key={t} className="mono rounded-full border border-current/20 px-3 py-1 text-[10px] opacity-70">
-                      {t}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+                <div className={p.wide ? "flex-1" : "contents"}>
+                  <div className={p.wide ? "" : "mt-7"}>
+                    <a
+                      href={primary}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="block text-[clamp(24px,2.3vw,34px)] font-semibold leading-[1.1] tracking-[-0.015em] hover:underline"
+                    >
+                      <h3>{p.title}</h3>
+                    </a>
+                    <p className="card-desc mt-3 max-w-[42ch] text-[14.5px] leading-[1.6]">
+                      {p.desc}
+                    </p>
+                    {p.stat && (
+                      <p className="mono mt-4 text-[10px] text-accent">
+                        {p.stat}
+                      </p>
+                    )}
 
-              <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-current/20 pt-5">
-                {p.link && (
-                  <a
-                    href={p.link}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="mono flex items-center gap-2 text-[11px] underline underline-offset-4"
+                    <ul className="mt-5 flex flex-wrap gap-2">
+                      {p.tags.map((t) => (
+                        <li
+                          key={t}
+                          className="mono rounded-full border border-current/20 px-3 py-1 text-[10px] opacity-70"
+                        >
+                          {t}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div
+                    className={`flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-current/20 pt-5 ${
+                      p.wide ? "mt-8" : "mt-auto"
+                    }`}
                   >
-                    Live demo <Arrow size={14} />
-                  </a>
-                )}
-                {p.apk && (
-                  <a
-                    href={p.apk}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="mono flex items-center gap-2 text-[11px] underline underline-offset-4"
-                  >
-                    Android APK <Arrow size={14} />
-                  </a>
-                )}
-                {p.scenario && (
-                  <a
-                    href={p.scenario}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="mono flex items-center gap-2 text-[11px] underline underline-offset-4"
-                  >
-                    View scenario <Arrow size={14} />
-                  </a>
-                )}
-                {(p.repos ?? [{ label: "GitHub", href: p.github }]).map((r) => (
-                  <a
-                    key={r.href}
-                    href={r.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="mono flex items-center gap-2 text-[11px] underline underline-offset-4"
-                  >
-                    {r.label} <Arrow size={14} />
-                  </a>
-                ))}
+                    {p.link && (
+                      <a
+                        href={p.link}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="mono flex items-center gap-2 text-[11px] underline underline-offset-4"
+                      >
+                        Live demo <Arrow size={14} />
+                      </a>
+                    )}
+                    {p.apk && (
+                      <a
+                        href={p.apk}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="mono flex items-center gap-2 text-[11px] underline underline-offset-4"
+                      >
+                        Android APK <Arrow size={14} />
+                      </a>
+                    )}
+                    {p.scenario && (
+                      <a
+                        href={p.scenario}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="mono flex items-center gap-2 text-[11px] underline underline-offset-4"
+                      >
+                        View scenario <Arrow size={14} />
+                      </a>
+                    )}
+                    {(p.repos ?? [{ label: "GitHub", href: p.github }]).map(
+                      (r) => (
+                        <a
+                          key={r.href}
+                          href={r.href}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="mono flex items-center gap-2 text-[11px] underline underline-offset-4"
+                        >
+                          {r.label} <Arrow size={14} />
+                        </a>
+                      ),
+                    )}
+                  </div>
+                </div>
               </div>
             </article>
           );

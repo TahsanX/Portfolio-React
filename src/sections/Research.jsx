@@ -1,4 +1,5 @@
 import SectionHead from "../components/SectionHead";
+import Arrow from "../components/Arrow";
 import { research, currentResearch, interestedDomains } from "../data/profile";
 
 export default function Research() {
@@ -32,22 +33,30 @@ export default function Research() {
               <span />
             </div>
           ) : (
-            research.map((r, i) => (
-              <div key={r.title} className="row">
-                <span className="mono row-idx">R.{String(i + 1).padStart(2, "0")}</span>
-                <span>
-                  <span className="display block max-w-[44ch] text-[clamp(22px,2.8vw,40px)] leading-[1.1]">{r.title}</span>
-                  <span className="mono mt-3 block text-[10px] text-muted md:hidden">
-                    {r.venue} · {r.status}
+            research.map((r, i) => {
+              // Published papers link out; accepted-but-unpublished ones have nowhere to go yet.
+              const Row = r.url ? "a" : "div";
+              const linkProps = r.url ? { href: r.url, target: "_blank", rel: "noreferrer" } : {};
+
+              return (
+                <Row key={r.title} className="row" {...linkProps}>
+                  <span className="mono row-idx">R.{String(i + 1).padStart(2, "0")}</span>
+                  <span>
+                    <span className="display block max-w-[44ch] text-[clamp(22px,2.8vw,40px)] leading-[1.1]">
+                      {r.title}
+                    </span>
+                    <span className="mono mt-3 block text-[10px] text-muted md:hidden">
+                      {r.venue} · {r.status}
+                    </span>
                   </span>
-                </span>
-                <span className="row-gloss">
-                  {r.venue}
-                  <span className="mono mt-2 block text-[10px] opacity-70">{r.status}</span>
-                </span>
-                <span />
-              </div>
-            ))
+                  <span className="row-gloss">
+                    {r.venue}
+                    <span className="mono mt-2 block text-[10px] opacity-70">{r.status}</span>
+                  </span>
+                  <span>{r.url && <span className="arrow-circle"><Arrow size={16} /></span>}</span>
+                </Row>
+              );
+            })
           )}
         </div>
 
