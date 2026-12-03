@@ -72,6 +72,19 @@ export const projects = [
     kind: "Automation",
   },
   {
+    key: "codeassess",
+    title: "CodeAssess",
+    desc: "A developer assessment platform. Companies build timed MCQ, written and coding tests from a problem bank, pay with Stripe to publish, then invite and grade candidates — who sit a server-timed exam that saves answers as they type.",
+    stat: "Three roles · Stripe-verified publishing · server-side deadlines",
+    tags: ["Next.js 16", "React 19", "Express", "Prisma", "PostgreSQL", "Stripe", "Clerk"],
+    link: "https://codeassess.tahsan.tech/",
+    repos: [
+      { label: "Frontend code", href: "https://github.com/TahsanX/Assignment7" },
+      { label: "Backend code", href: "https://github.com/TahsanX/Assignment6" },
+    ],
+    kind: "Live",
+  },
+  {
     key: "scrollwise",
     title: "ScrollWise",
     desc: "Counts the short-form videos you scroll past — Reels, Shorts, TikTok, Spotlight — and puts the number where you can't avoid it: floating over the feed, and on your home screen. Everything stays on the device.",

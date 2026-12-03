@@ -5,12 +5,14 @@ import { projects } from "../data/profile";
 import territoryRunner from "../assets/projects/territory-runner.png?w=720;1100&format=avif;webp&quality=64&as=picture";
 import aeroshare from "../assets/projects/aeroshare.png?w=720;1100&format=avif;webp&quality=64&as=picture";
 import researchpilot from "../assets/projects/researchpilot.png?w=720;1100&format=avif;webp&quality=64&as=picture";
+import codeassess from "../assets/projects/codeassess.png?w=720;1100&format=avif;webp&quality=64&as=picture";
 import scrollwise from "../assets/projects/scrollwise.jpg?w=420;640&format=avif;webp&quality=64&as=picture";
 
 const PREVIEWS = {
   "territory-runner": territoryRunner,
   aeroshare,
   researchpilot,
+  codeassess,
   scrollwise,
 };
 
@@ -37,7 +39,7 @@ export default function Work() {
         data-reveal-group
       >
         {projects.map((p, i) => {
-          const primary = p.link ?? p.github;
+          const primary = p.link ?? p.github ?? p.repos[0].href;
           const contain = p.fit === "contain";
 
           return (
@@ -120,14 +122,17 @@ export default function Work() {
                     View scenario <Arrow size={14} />
                   </a>
                 )}
-                <a
-                  href={p.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mono flex items-center gap-2 text-[11px] underline underline-offset-4"
-                >
-                  GitHub <Arrow size={14} />
-                </a>
+                {(p.repos ?? [{ label: "GitHub", href: p.github }]).map((r) => (
+                  <a
+                    key={r.href}
+                    href={r.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mono flex items-center gap-2 text-[11px] underline underline-offset-4"
+                  >
+                    {r.label} <Arrow size={14} />
+                  </a>
+                ))}
               </div>
             </article>
           );
