@@ -99,16 +99,20 @@ export default function Work() {
                     >
                       <h3>{p.title}</h3>
                     </a>
-                    <p className="card-desc mt-3 max-w-[42ch] text-[14.5px] leading-[1.6]">
+                    <p className="card-desc mt-3 max-w-[52ch] text-[14.5px] leading-[1.6]">
                       {p.desc}
                     </p>
-                    {p.stat && (
-                      <p className="mono mt-4 text-[10px] text-accent">
-                        {p.stat}
-                      </p>
-                    )}
 
-                    <ul className="mt-5 flex flex-wrap gap-2">
+                    <ul className="mt-5 max-w-[56ch] space-y-2.5">
+                      {p.highlights.map((h) => (
+                        <li key={h} className="card-desc flex gap-3 text-[13px] leading-[1.55]">
+                          <span className="mono mt-[3px] shrink-0 text-[9px] text-accent">◆</span>
+                          <span>{h}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <ul className="mt-6 flex flex-wrap gap-2">
                       {p.tags.map((t) => (
                         <li
                           key={t}
