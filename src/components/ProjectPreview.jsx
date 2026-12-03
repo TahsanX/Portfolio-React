@@ -11,7 +11,7 @@ export default function ProjectPreview({ images, href, title, sizes, contain = f
 
   return (
     <div
-      className={`relative overflow-hidden border border-current/15 bg-[linear-gradient(135deg,rgb(255_92_0/0.07),rgb(0_0_0/0.05))] ${className}`}
+      className={`preview-frame relative overflow-hidden border border-current/15 bg-[linear-gradient(135deg,rgb(255_92_0/0.07),rgb(0_0_0/0.05))] ${className}`}
     >
       <a
         href={href}
