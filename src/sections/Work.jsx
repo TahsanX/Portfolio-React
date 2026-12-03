@@ -1,19 +1,25 @@
 import SectionHead from "../components/SectionHead";
 import Arrow from "../components/Arrow";
-import Picture from "../components/Picture";
+import ProjectPreview from "../components/ProjectPreview";
 import { projects } from "../data/profile";
 import territoryRunner from "../assets/projects/territory-runner.png?w=720;1100&format=avif;webp&quality=64&as=picture";
 import aeroshare from "../assets/projects/aeroshare.png?w=720;1100&format=avif;webp&quality=64&as=picture";
 import researchpilot from "../assets/projects/researchpilot.png?w=720;1100&format=avif;webp&quality=64&as=picture";
 import codeassess from "../assets/projects/codeassess.png?w=720;1100&format=avif;webp&quality=64&as=picture";
-import scrollwise from "../assets/projects/scrollwise.jpg?w=420;640&format=avif;webp&quality=64&as=picture";
+import swToday from "../assets/projects/scrollwise-today.jpg?w=420;640&format=avif;webp&quality=64&as=picture";
+import swTotals from "../assets/projects/scrollwise-insights-totals.jpg?w=420;640&format=avif;webp&quality=64&as=picture";
+import swApps from "../assets/projects/scrollwise-insights-apps.jpg?w=420;640&format=avif;webp&quality=64&as=picture";
+import swCap from "../assets/projects/scrollwise-limits-cap.jpg?w=420;640&format=avif;webp&quality=64&as=picture";
+import swMode from "../assets/projects/scrollwise-limits-mode.jpg?w=420;640&format=avif;webp&quality=64&as=picture";
+import swSettings from "../assets/projects/scrollwise-settings.jpg?w=420;640&format=avif;webp&quality=64&as=picture";
 
+// A project with several screenshots gets arrows to step through them.
 const PREVIEWS = {
-  "territory-runner": territoryRunner,
-  aeroshare,
-  researchpilot,
-  codeassess,
-  scrollwise,
+  "territory-runner": [territoryRunner],
+  aeroshare: [aeroshare],
+  researchpilot: [researchpilot],
+  codeassess: [codeassess],
+  scrollwise: [swToday, swTotals, swApps, swCap, swMode, swSettings],
 };
 
 const SIZES = "(min-width: 900px) 46vw, calc(100vw - 40px)";
@@ -63,31 +69,22 @@ export default function Work() {
                     : "contents"
                 }
               >
-                <a
+                <ProjectPreview
+                  images={PREVIEWS[p.key]}
                   href={primary}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`Open ${p.title}`}
-                  className={`relative block overflow-hidden border border-current/15 bg-[linear-gradient(135deg,rgb(255_92_0/0.07),rgb(0_0_0/0.05))] ${
+                  title={p.title}
+                  contain={contain}
+                  sizes={
+                    p.wide
+                      ? "(min-width: 900px) 300px, calc(100vw - 100px)"
+                      : SIZES
+                  }
+                  className={
                     p.wide
                       ? "aspect-[4/3] w-full shrink-0 md:aspect-[3/4] md:w-[300px]"
                       : "mt-7 aspect-[16/10] w-full"
-                  }`}
-                >
-                  <Picture
-                    src={PREVIEWS[p.key]}
-                    alt={`${p.title} screenshot`}
-                    sizes={
-                      p.wide
-                        ? "(min-width: 900px) 300px, calc(100vw - 100px)"
-                        : SIZES
-                    }
-                    wrapperClass="absolute inset-0 block"
-                    className={`h-full w-full transition-transform duration-700 ease-brand group-hover:scale-[1.04] ${
-                      contain ? "object-contain p-4" : "object-cover object-top"
-                    }`}
-                  />
-                </a>
+                  }
+                />
 
                 <div className={p.wide ? "flex-1" : "contents"}>
                   <div className={p.wide ? "" : "mt-7"}>

@@ -206,6 +206,33 @@
       color 0.35s var(--ease-brand), transform 0.35s var(--ease-brand);
   }
 
+  /* gallery step buttons on a project preview */
+  .preview-nav {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    transform: translateY(-50%);
+    border-radius: 50%;
+    border: 1px solid rgb(255 255 255 / 0.35);
+    background: rgb(10 10 10 / 0.55);
+    color: #f2f2f2;
+    opacity: 0;
+    transition: opacity 0.3s var(--ease-brand), background-color 0.3s var(--ease-brand);
+  }
+  .card:hover .preview-nav,
+  .preview-nav:focus-visible {
+    opacity: 1;
+  }
+  .preview-nav:hover { background: var(--color-accent); border-color: var(--color-accent); color: #0a0a0a; }
+  /* Touch devices never hover, so the controls stay visible there. */
+  @media (hover: none) {
+    .preview-nav { opacity: 1; }
+  }
+
   .pulse-dot {
     width: 8px;
     height: 8px;
