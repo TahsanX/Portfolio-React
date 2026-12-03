@@ -37,34 +37,50 @@ export const experience = [
   },
 ];
 
+// `key` picks the preview image in Work.jsx. `fit: "contain"` is for phone
+// screenshots, which would be cropped badly by the default cover.
 export const projects = [
   {
+    key: "territory-runner",
     title: "Territory Runner",
-    desc: "Territory-capture arcade game",
+    desc: "A running app where closing a GPS loop captures the ground inside it. Run over someone else's territory and the overlap becomes yours — the geometry difference is resolved atomically in PostGIS.",
+    stat: "20× fewer DB round trips · ~50 ms territory capture",
+    tags: ["Node", "Express", "PostGIS", "Supabase", "Expo", "Leaflet"],
     github: "https://github.com/TahsanX/Territory-Runner",
     link: "https://territory-runner.tahsan.tech/",
+    apk: "https://expo.dev/accounts/tahsan_x0/projects/territory-running-app/builds/c9e4b279-8788-4f22-8ab9-4021a91dfb0d",
     kind: "Live",
   },
   {
+    key: "aeroshare",
     title: "AeroShare",
-    desc: "Peer-to-peer file sharing app",
+    desc: "Simple file sharing with short links — drop a file, get a link, share it. No account needed. The browser uploads straight to storage with presigned URLs, and links expire after 1 or 7 days.",
+    stat: "Base62 short links · multipart upload above 5 MB",
+    tags: ["Next.js 16", "React 19", "TypeScript", "Supabase", "Upstash Redis"],
     github: "https://github.com/TahsanX/AeroShare",
     link: "https://aeroshare.tahsan.tech/",
     kind: "Live",
   },
   {
+    key: "researchpilot",
     title: "ResearchPilot",
-    desc: "Research workflow assistant",
+    desc: "An AI research workflow that suggests five topics daily over Telegram, then pulls matching arXiv papers for the one you pick, runs a critical review through Gemini, emails the report and stores it in Supabase.",
+    stat: "Two scheduled scenarios · 9 PM discovery, 9 AM analysis",
+    tags: ["Make.com", "Gemini", "Supabase", "Telegram", "arXiv", "Gmail"],
     github: "https://github.com/TahsanX/ResearchPilot",
-    link: "https://github.com/TahsanX/ResearchPilot",
-    kind: "Source",
+    scenario: "https://eu1.make.com/public/shared-scenario/HnN4tlmWq4o/research-pilot-front",
+    kind: "Automation",
   },
   {
+    key: "scrollwise",
     title: "ScrollWise",
-    desc: "Scroll-based browsing utility",
+    desc: "Counts the short-form videos you scroll past — Reels, Shorts, TikTok, Spotlight — and puts the number where you can't avoid it: floating over the feed, and on your home screen. Everything stays on the device.",
+    stat: "Ships without Android's INTERNET permission",
+    tags: ["Kotlin", "Android", "Expo Module", "Room", "TypeScript"],
     github: "https://github.com/TahsanX/ScrollWise",
-    link: "https://github.com/TahsanX/ScrollWise",
-    kind: "Source",
+    apk: "https://expo.dev/artifacts/eas/zuKCUPPoRj3k4Bo9KWP_2oqPcDtG2xF2bNz39mG96lg.apk",
+    kind: "Android",
+    fit: "contain",
   },
 ];
 
