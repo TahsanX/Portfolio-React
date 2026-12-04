@@ -81,7 +81,9 @@ export default function Work() {
                   }
                   className={
                     p.wide
-                      ? "aspect-[4/3] w-full shrink-0 md:aspect-[3/4] md:w-[300px]"
+                      ? // Portrait on every width: a phone screenshot in a
+                        // landscape box is mostly empty space.
+                        "aspect-[3/4] w-full max-w-[300px] shrink-0 max-md:mx-auto"
                       : "mt-7 aspect-[16/10] w-full"
                   }
                 />
